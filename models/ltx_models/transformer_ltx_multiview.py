@@ -370,7 +370,7 @@ class LTXVideoTransformer3DModel(ModelMixin, ConfigMixin, FromOriginalModelMixin
         attention_bias: bool = True,
         attention_out_bias: bool = True,
         use_view_embed: bool = True,
-        max_view: int = 3,
+        max_view: int = 4,
         action_expert: bool = False,
         **kwargs,
     ) -> None:

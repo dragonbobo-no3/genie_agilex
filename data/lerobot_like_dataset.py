@@ -422,8 +422,10 @@ class CustomLeRobotDataset(Dataset):
             action_last = torch.FloatTensor(action[[_-1 for _ in indexes]].astype(np.float32))
             delta_action = action_curr - action_last
             ### keep current effector action
-            delta_action[:, 6] = action_last[:, 6]
-            delta_action[:, 13] = action_last[:, 13]
+            if delta_action.ndim == 2:
+                delta_action[:, 6] = action_last[:, 6]
+            elif delta_action.ndim == 1:
+                delta_action[6] = action_last[6]
             delta_action = (delta_action - delta_act_meanv) / delta_act_stdv
             action = delta_action
 
